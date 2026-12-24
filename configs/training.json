@@ -1,0 +1,15 @@
+{
+  "student": "models/OneRec-1.7B",
+  "teacher": "models/OneRec-8B",
+  "train": "data/processed/train.jsonl",
+  "catalog": "data/product_pid2sid.parquet",
+  "batch_size": 32,
+  "micro_batch": 4,
+  "rank": 16,
+  "lr": 0.00005,
+  "warmup_ratio": 0.03,
+  "seed": 42,
+  "checkpoint_every": 32,
+  "reserve_gib": 8.5,
+  "teacher_gpu_layers": "auto"
+}

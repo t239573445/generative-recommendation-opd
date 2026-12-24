@@ -1,0 +1,242 @@
+{
+  "protocol": {
+    "samples": 27910,
+    "precision": "BF16",
+    "beam": 32,
+    "seed": 42,
+    "decode": "product-trie; full-vocab log-probabilities",
+    "iid_map": "data/benchmark_data/sid2iid.json",
+    "iid_collision_rule": "highest downsampled count, seeded tie per SID",
+    "candidate_count": 893120
+  },
+  "runs": {
+    "student": {
+      "model": "models/OneRec-1.7B",
+      "adapter": null,
+      "metrics": {
+        "iid_hit@1": 0.016087423862414903,
+        "iid_hit@32": 0.1561805804371193,
+        "iid_ndcg@1": 0.016087423862414903,
+        "iid_ndcg@32": 0.02255133414575835,
+        "iid_recall@1": 0.0034291060267412853,
+        "iid_recall@32": 0.0357765180597498,
+        "sid_hit@1": 0.03862414905051953,
+        "sid_hit@32": 0.2573629523468291,
+        "sid_ndcg@1": 0.03862414905051953,
+        "sid_ndcg@32": 0.04475981498729183,
+        "sid_recall@1": 0.00868339560833288,
+        "sid_recall@32": 0.06689313155095812
+      },
+      "invalid_sid_rate": 0.0,
+      "unmapped_iid_rate": 0.0
+    },
+    "distilled": {
+      "model": "models/OneRec-1.7B",
+      "adapter": "models/adapters/opd",
+      "metrics": {
+        "iid_hit@1": 0.01597993550698674,
+        "iid_hit@32": 0.17560014331780724,
+        "iid_ndcg@1": 0.01597993550698674,
+        "iid_ndcg@32": 0.025002231550587593,
+        "iid_recall@1": 0.0035740873442414154,
+        "iid_recall@32": 0.04025704788065907,
+        "sid_hit@1": 0.0392690791830885,
+        "sid_hit@32": 0.27585094948047295,
+        "sid_ndcg@1": 0.0392690791830885,
+        "sid_ndcg@32": 0.04789220348686179,
+        "sid_recall@1": 0.009008306176883717,
+        "sid_recall@32": 0.07240576285452445
+      },
+      "invalid_sid_rate": 0.0,
+      "unmapped_iid_rate": 0.0
+    },
+    "teacher": {
+      "model": "models/OneRec-8B",
+      "adapter": null,
+      "metrics": {
+        "iid_hit@1": 0.019849516302400574,
+        "iid_hit@32": 0.19501970619849515,
+        "iid_ndcg@1": 0.019849516302400574,
+        "iid_ndcg@32": 0.029046690801020028,
+        "iid_recall@1": 0.004177586118646675,
+        "iid_recall@32": 0.04640533915704019,
+        "sid_hit@1": 0.043353636689358654,
+        "sid_hit@32": 0.29541383016839845,
+        "sid_ndcg@1": 0.043353636689358654,
+        "sid_ndcg@32": 0.05272552801862372,
+        "sid_recall@1": 0.009691525481564864,
+        "sid_recall@32": 0.08017004771572814
+      },
+      "invalid_sid_rate": 0.0,
+      "unmapped_iid_rate": 0.0
+    },
+    "sft": {
+      "model": "models/OneRec-1.7B",
+      "adapter": "models/adapters/sft",
+      "metrics": {
+        "iid_hit@1": 0.01297026155499821,
+        "iid_hit@32": 0.1393049086348979,
+        "iid_ndcg@1": 0.01297026155499821,
+        "iid_ndcg@32": 0.019732901507600827,
+        "iid_recall@1": 0.0029716122684592806,
+        "iid_recall@32": 0.032906877548582965,
+        "sid_hit@1": 0.03421712647796489,
+        "sid_hit@32": 0.234969544965962,
+        "sid_ndcg@1": 0.03421712647796489,
+        "sid_ndcg@32": 0.040806234185804244,
+        "sid_recall@1": 0.007963607513947878,
+        "sid_recall@32": 0.06251467301359642
+      },
+      "invalid_sid_rate": 0.0,
+      "unmapped_iid_rate": 1.1196703690433537e-06
+    }
+  },
+  "paired_student_change": {
+    "iid_hit@1": {
+      "change": -0.00010748835542816194,
+      "improved": 152,
+      "worsened": 155,
+      "tied": 27603
+    },
+    "iid_hit@32": {
+      "change": 0.019419562880687927,
+      "improved": 1250,
+      "worsened": 708,
+      "tied": 25952
+    },
+    "iid_ndcg@1": {
+      "change": -0.00010748835542816194,
+      "improved": 152,
+      "worsened": 155,
+      "tied": 27603
+    },
+    "iid_ndcg@32": {
+      "change": 0.002450897404829223,
+      "improved": 3065,
+      "worsened": 2125,
+      "tied": 22720
+    },
+    "iid_recall@1": {
+      "change": 0.00014498131750012797,
+      "improved": 152,
+      "worsened": 155,
+      "tied": 27603
+    },
+    "iid_recall@32": {
+      "change": 0.004480529820909613,
+      "improved": 1614,
+      "worsened": 884,
+      "tied": 25412
+    },
+    "sid_hit@1": {
+      "change": 0.0006449301325689717,
+      "improved": 327,
+      "worsened": 309,
+      "tied": 27274
+    },
+    "sid_hit@32": {
+      "change": 0.018487997133643855,
+      "improved": 1512,
+      "worsened": 996,
+      "tied": 25402
+    },
+    "sid_ndcg@1": {
+      "change": 0.0006449301325689717,
+      "improved": 327,
+      "worsened": 309,
+      "tied": 27274
+    },
+    "sid_ndcg@32": {
+      "change": 0.003132388499570305,
+      "improved": 4471,
+      "worsened": 3490,
+      "tied": 19949
+    },
+    "sid_recall@1": {
+      "change": 0.0003249105685508408,
+      "improved": 327,
+      "worsened": 309,
+      "tied": 27274
+    },
+    "sid_recall@32": {
+      "change": 0.005512631303566452,
+      "improved": 2247,
+      "worsened": 1431,
+      "tied": 24232
+    }
+  },
+  "paired_opd_minus_sft": {
+    "iid_hit@1": {
+      "change": 0.0030096739519885345,
+      "improved": 237,
+      "worsened": 153,
+      "tied": 27520
+    },
+    "iid_hit@32": {
+      "change": 0.03629523468290935,
+      "improved": 1764,
+      "worsened": 751,
+      "tied": 25395
+    },
+    "iid_ndcg@1": {
+      "change": 0.0030096739519885345,
+      "improved": 237,
+      "worsened": 153,
+      "tied": 27520
+    },
+    "iid_ndcg@32": {
+      "change": 0.005269330042986807,
+      "improved": 3353,
+      "worsened": 2038,
+      "tied": 22519
+    },
+    "iid_recall@1": {
+      "change": 0.0006024750757821341,
+      "improved": 237,
+      "worsened": 153,
+      "tied": 27520
+    },
+    "iid_recall@32": {
+      "change": 0.007350170332076459,
+      "improved": 2135,
+      "worsened": 931,
+      "tied": 24844
+    },
+    "sid_hit@1": {
+      "change": 0.005051952705123612,
+      "improved": 517,
+      "worsened": 376,
+      "tied": 27017
+    },
+    "sid_hit@32": {
+      "change": 0.04088140451451093,
+      "improved": 2199,
+      "worsened": 1058,
+      "tied": 24653
+    },
+    "sid_ndcg@1": {
+      "change": 0.005051952705123612,
+      "improved": 517,
+      "worsened": 376,
+      "tied": 27017
+    },
+    "sid_ndcg@32": {
+      "change": 0.007085969301057911,
+      "improved": 4897,
+      "worsened": 3398,
+      "tied": 19615
+    },
+    "sid_recall@1": {
+      "change": 0.001044698662935854,
+      "improved": 517,
+      "worsened": 376,
+      "tied": 27017
+    },
+    "sid_recall@32": {
+      "change": 0.009891089840928608,
+      "improved": 3023,
+      "worsened": 1554,
+      "tied": 23333
+    }
+  }
+}

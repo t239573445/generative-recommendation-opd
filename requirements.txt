@@ -1,0 +1,18 @@
+verl @ https://github.com/volcengine/verl/archive/6093e007cc341973c9d9a6fb3867a85976c7c458.tar.gz
+torch==2.13.0
+vllm==0.30.0
+transformers==5.12.1
+peft==0.21.0
+accelerate==1.15.0
+tensordict==0.10.0
+torchdata==0.11.0
+transferqueue==0.1.10
+ray[default]==2.58.0
+pyarrow==25.0.1
+pandas==2.3.3
+numpy==2.2.6
+scipy==1.15.3
+safetensors==0.8.0
+tqdm>=4.66
+matplotlib>=3.7,<4
+cachetools>=5

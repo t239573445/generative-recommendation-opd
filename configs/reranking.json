@@ -1,0 +1,11 @@
+{
+  "video_weight": 0.3,
+  "neighbor_weight": 3.0,
+  "base_weight": 0.4,
+  "confidence_power": 0.5,
+  "min_probability_ratio": 0.55,
+  "alternative_weight": 0.95,
+  "direct_weight": 0.18,
+  "transition_window": 25,
+  "transition_weight": 0.45
+}
